@@ -1,0 +1,6 @@
+{
+  "name": "Guardiões do Encante",
+  "description": "RPG de sobrevivência, aventura e estratégia ambientado na Amazônia brasileira do século XIX durante o Ciclo da Borracha.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

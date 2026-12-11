@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#152b1e" />
+      <stop offset="65%" stop-color="#0b150f" />
+      <stop offset="100%" stop-color="#070b09" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2d28b" />
+      <stop offset="50%" stop-color="#c89b4b" />
+      <stop offset="100%" stop-color="#8c6422" />
+    </linearGradient>
+    <linearGradient id="spiritGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8cffd6" />
+      <stop offset="100%" stop-color="#3f9a71" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bgGrad)" />
+  <!-- Outer golden sanctuary ring -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="url(#goldGrad)" stroke-width="14" stroke-opacity="0.92" />
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#5ea87b" stroke-width="4" stroke-opacity="0.45" stroke-dasharray="12 10" />
+  <!-- Stylized Amazonian leaf & river crest -->
+  <path d="M256 118 C318 168 342 232 256 352 C170 232 194 168 256 118 Z" fill="url(#spiritGrad)" fill-opacity="0.22" stroke="url(#spiritGrad)" stroke-width="8" stroke-linejoin="round" />
+  <!-- Central golden spear / compass diamond -->
+  <polygon points="256,144 294,244 256,348 218,244" fill="url(#goldGrad)" />
+  <polygon points="256,178 276,244 256,312 236,244" fill="#0b150f" />
+  <circle cx="256" cy="244" r="16" fill="#7effcf" />
+  <!-- Flowing river waves below -->
+  <path d="M148 346 Q202 322 256 346 T364 346" fill="none" stroke="url(#spiritGrad)" stroke-width="10" stroke-linecap="round" />
+  <path d="M174 374 Q215 356 256 374 T338 374" fill="none" stroke="url(#goldGrad)" stroke-width="7" stroke-linecap="round" stroke-opacity="0.88" />
+</svg>
