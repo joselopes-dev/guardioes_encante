@@ -27,16 +27,16 @@ export const LandscapeFullscreenButton: React.FC<
         onClick={toggleLandscapeFullscreen}
         aria-label={label}
         title={label}
-        className={`min-h-[42px] px-3 py-2 rounded-lg border text-xs font-medium flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
+        className={`min-h-[34px] md:min-h-[42px] px-2.5 md:px-3 py-1 md:py-2 rounded-lg border text-[11px] md:text-xs font-medium flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors ${
           isFullscreen
             ? 'border-[#62e6b8]/60 bg-[#102219]/92 text-[#d8f4e4]'
             : 'border-white/15 bg-[#0b110e]/92 hover:border-[#c89b4b]/50 text-[#e7e2d4]'
         }`}
       >
         {isFullscreen ? (
-          <Minimize2 className="w-4 h-4 text-[#62e6b8] shrink-0" />
+          <Minimize2 className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#62e6b8] shrink-0" />
         ) : (
-          <Maximize2 className="w-4 h-4 text-[#c89b4b] shrink-0" />
+          <Maximize2 className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#c89b4b] shrink-0" />
         )}
         <span className="hidden xl:inline">{label}</span>
       </button>

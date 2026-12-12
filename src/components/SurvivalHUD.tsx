@@ -334,14 +334,14 @@ export const SurvivalHUD: React.FC<SurvivalHUDProps> = ({
       )}
 
       {/* TOP BAR */}
-      <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-3">
         {/* Top-Left Character & Survival Vitals */}
         <section
           aria-label="Estado de sobrevivência"
-          className="pointer-events-auto rounded-xl border border-white/15 bg-[#0b110e]/92 p-3 sm:p-3.5 max-w-[335px] w-full sm:w-auto shadow-lg"
+          className="pointer-events-auto rounded-xl border border-white/15 bg-[#0b110e]/92 p-2 sm:p-2.5 md:p-3.5 sm:w-[215px] md:w-auto md:min-w-[270px] max-w-[335px] w-full shrink-0 shadow-lg"
         >
-          <div className="flex items-center gap-3 mb-2.5">
-            <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#c89b4b]/50 bg-[#151e19] shrink-0">
+          <div className="flex items-center gap-2 md:gap-3 mb-1.5 md:mb-2.5">
+            <div className="w-8 h-8 md:w-10 md:h-10 rounded-lg overflow-hidden border border-[#c89b4b]/50 bg-[#151e19] shrink-0">
               {!portraitFailed ? (
                 <img
                   src={character.portraitUrl}
@@ -357,15 +357,15 @@ export const SurvivalHUD: React.FC<SurvivalHUDProps> = ({
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-display text-sm font-semibold text-[#f4efe2] truncate">
+              <div className="flex items-center justify-between gap-2 md:gap-3">
+                <span className="font-display text-xs md:text-sm font-semibold text-[#f4efe2] truncate">
                   {character.name}
                 </span>
-                <span className="font-mono-tabular text-[11px] text-[#9c9684]">
+                <span className="font-mono-tabular text-[10px] md:text-[11px] text-[#9c9684]">
                   {formatTime(stats.elapsedSeconds)}
                 </span>
               </div>
-              <div className="text-[11px] text-[#a6a293] truncate font-mono-tabular">
+              <div className="text-[10px] md:text-[11px] text-[#a6a293] truncate font-mono-tabular">
                 {continuity && continuity.evolutionLevel > 1
                   ? `Nível ${continuity.evolutionLevel} · `
                   : ''}
@@ -386,19 +386,19 @@ export const SurvivalHUD: React.FC<SurvivalHUDProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-3 gap-y-2">
+          <div className="grid grid-cols-2 gap-x-2 md:gap-x-3 gap-y-1 md:gap-y-2">
             {statMeters.map((m) => {
               const Icon = m.icon;
               return (
-                <div key={m.label} className="space-y-1">
-                  <div className="flex items-center justify-between text-[11px]">
+                <div key={m.label} className="space-y-0.5 md:space-y-1">
+                  <div className="flex items-center justify-between text-[10px] md:text-[11px]">
                     <span className="flex items-center gap-1 text-[#cfc8b6]">
                       <Icon className="w-3 h-3 shrink-0" style={{ color: m.color }} />
                       <span>{m.label}</span>
                     </span>
                     <span className="font-mono-tabular text-[#f4efe2]">{m.value}</span>
                   </div>
-                  <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                  <div className="h-1 md:h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all duration-150"
                       style={{
@@ -414,15 +414,15 @@ export const SurvivalHUD: React.FC<SurvivalHUDProps> = ({
         </section>
 
         {/* Top-Right Threat State, Inventory & Expedition Menu */}
-        <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2">
+        <div className="pointer-events-auto order-first sm:order-none w-full sm:w-auto sm:flex-1 min-w-0 flex flex-wrap items-center justify-end gap-1.5 md:gap-2">
           {/* Danger Status + Justified Threat Distance */}
           <div
-            className={`min-h-[42px] px-3.5 py-2 rounded-lg border text-xs font-medium flex items-center gap-2 whitespace-nowrap ${dStyle.border} ${dStyle.bg} ${dStyle.text}`}
+            className={`min-h-[34px] md:min-h-[42px] px-2.5 md:px-3.5 py-1 md:py-2 rounded-lg border text-[11px] md:text-xs font-medium flex items-center gap-1.5 md:gap-2 whitespace-nowrap ${dStyle.border} ${dStyle.bg} ${dStyle.text}`}
           >
             {threat.dangerLevel === 'perseguicao' ? (
-              <ShieldAlert className="w-4 h-4 shrink-0" />
+              <ShieldAlert className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0" />
             ) : (
-              <AlertTriangle className="w-4 h-4 shrink-0" />
+              <AlertTriangle className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0" />
             )}
             <span>{threat.sourceLabel ?? dStyle.label}</span>
             {threat.showDistance && (
@@ -435,20 +435,21 @@ export const SurvivalHUD: React.FC<SurvivalHUDProps> = ({
           <button
             type="button"
             onClick={onOpenStages}
-            className="min-h-[42px] px-3 py-2 rounded-lg border border-[#62d6f0]/40 bg-[#0b1414]/92 hover:border-[#62d6f0]/75 text-xs font-medium text-[#d8f4fa] flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[34px] md:min-h-[42px] px-2.5 md:px-3 py-1 md:py-2 rounded-lg border border-[#62d6f0]/40 bg-[#0b1414]/92 hover:border-[#62d6f0]/75 text-[11px] md:text-xs font-medium text-[#d8f4fa] flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <MapIcon className="w-4 h-4 text-[#62d6f0] shrink-0" />
-            <span>{stageLabel}</span>
+            <MapIcon className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#62d6f0] shrink-0" />
+            <span className="md:hidden">Fase {chapter}/6</span>
+            <span className="hidden md:inline">{stageLabel}</span>
             <span className="hidden lg:inline text-[#8ccad8]">· Fases e Passagens</span>
           </button>
 
           <button
             type="button"
             onClick={onOpenInventory}
-            className="min-h-[42px] px-3.5 py-2 rounded-lg border border-white/15 bg-[#0b110e]/92 hover:border-[#c89b4b]/50 text-xs font-medium text-[#e7e2d4] flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[34px] md:min-h-[42px] px-2.5 md:px-3.5 py-1 md:py-2 rounded-lg border border-white/15 bg-[#0b110e]/92 hover:border-[#c89b4b]/50 text-[11px] md:text-xs font-medium text-[#e7e2d4] flex items-center gap-1.5 md:gap-2 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Backpack className="w-4 h-4 text-[#c89b4b]" />
-            <span className="hidden sm:inline">Inventário</span>
+            <Backpack className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#c89b4b]" />
+            <span className="hidden md:inline">Inventário</span>
             <span className="font-mono-tabular text-[#b9ab8a]">
               {carryWeight.toFixed(1)}/{MAX_CARRY_WEIGHT}kg
             </span>
@@ -458,7 +459,7 @@ export const SurvivalHUD: React.FC<SurvivalHUDProps> = ({
             <button
               type="button"
               onClick={onOpenEndingModal}
-              className="min-h-[42px] px-3 py-2 rounded-lg border border-[#c89b4b]/60 bg-[#18140b]/92 hover:bg-[#241d0f] text-xs font-semibold text-[#f2d084] cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[34px] md:min-h-[42px] px-2.5 md:px-3 py-1 md:py-2 rounded-lg border border-[#c89b4b]/60 bg-[#18140b]/92 hover:bg-[#241d0f] text-[11px] md:text-xs font-semibold text-[#f2d084] cursor-pointer whitespace-nowrap shrink-0"
             >
               Ver Epílogo Final
             </button>
@@ -467,9 +468,9 @@ export const SurvivalHUD: React.FC<SurvivalHUDProps> = ({
           <button
             type="button"
             onClick={() => setShowObjectives((prev) => !prev)}
-            className="min-h-[42px] px-3 py-2 rounded-lg border border-white/15 bg-[#0b110e]/92 hover:border-[#c89b4b]/50 text-xs font-medium text-[#e7e2d4] flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[34px] md:min-h-[42px] px-2.5 md:px-3 py-1 md:py-2 rounded-lg border border-white/15 bg-[#0b110e]/92 hover:border-[#c89b4b]/50 text-[11px] md:text-xs font-medium text-[#e7e2d4] flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Compass className="w-4 h-4 text-[#c89b4b]" />
+            <Compass className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#c89b4b]" />
             <span className="font-mono-tabular">
               {chapter === 6 && chapter6Progress
                 ? `M${activeCh6Mission?.number ?? 1}/5`
@@ -491,12 +492,12 @@ export const SurvivalHUD: React.FC<SurvivalHUDProps> = ({
             type="button"
             onClick={onToggleMute}
             aria-label={muted ? 'Ativar áudio' : 'Silenciar áudio'}
-            className="min-h-[42px] min-w-[42px] flex items-center justify-center rounded-lg border border-white/15 bg-[#0b110e]/92 hover:border-white/30 text-[#e7e2d4] cursor-pointer"
+            className="min-h-[34px] min-w-[34px] md:min-h-[42px] md:min-w-[42px] flex items-center justify-center rounded-lg border border-white/15 bg-[#0b110e]/92 hover:border-white/30 text-[#e7e2d4] cursor-pointer"
           >
             {muted ? (
-              <VolumeX className="w-4 h-4 text-[#c89b4b]" />
+              <VolumeX className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#c89b4b]" />
             ) : (
-              <Volume2 className="w-4 h-4 text-[#c89b4b]" />
+              <Volume2 className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#c89b4b]" />
             )}
           </button>
 
@@ -504,9 +505,9 @@ export const SurvivalHUD: React.FC<SurvivalHUDProps> = ({
             type="button"
             onClick={onTogglePause}
             aria-label="Abrir menu de pausa"
-            className="min-h-[42px] px-3 py-2 rounded-lg border border-white/15 bg-[#0b110e]/92 hover:border-[#c89b4b]/50 text-xs font-medium text-[#e7e2d4] flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[34px] md:min-h-[42px] px-2.5 md:px-3 py-1 md:py-2 rounded-lg border border-white/15 bg-[#0b110e]/92 hover:border-[#c89b4b]/50 text-[11px] md:text-xs font-medium text-[#e7e2d4] flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
           >
-            {paused ? <Menu className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+            {paused ? <Menu className="w-3.5 h-3.5 md:w-4 md:h-4" /> : <Pause className="w-3.5 h-3.5 md:w-4 md:h-4" />}
             <span className="hidden md:inline">Menu</span>
           </button>
         </div>
